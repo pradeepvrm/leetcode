@@ -57,11 +57,22 @@
 # @lc code=start
 class Solution:
     def maxProfit(self, prices: list[int]) -> int:
-        min_price = 0
-        profit = float('inf')
+        n = len(prices)
 
-        while i <= len(nums):
-            
+        hold = [0] * n
+        sold = [0] * n 
+        rest = [0] * n
+
+        hold[0] = -prices[0]
+        sold[0] = float('-inf')
+        rest[0] = 0
+
+        for i in range(1, n):
+            hold[i] = max(hold[i-1], rest[i-1] - prices[i])
+            sold[i] = hold[i-1] + prices[i]
+            rest[i] = max(rest[i-1], sold[i-1])
+        
+        return max(sold[n-1], rest[n-1])
             
         
 # @lc code=end
